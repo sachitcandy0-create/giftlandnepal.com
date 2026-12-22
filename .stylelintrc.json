@@ -1,0 +1,21 @@
+{
+    "extends": [
+        "@wordpress/stylelint-config"
+    ],
+    "ignoreFiles": [
+        "style-rtl.css",
+        "assets/css/style-rtl.css",
+        "assets/css/bootstrap*.css",
+        "assets/css/bootstrap-icons*.css",
+        "node_modules/**/*"
+    ],
+    "rules": {
+        "font-family-no-missing-generic-family-keyword": null,
+        "no-descending-specificity": null,
+        "block-no-empty": null,
+        "no-duplicate-selectors": null,
+        "font-family-no-duplicate-names": null,
+        "selector-class-pattern": null,
+        "no-invalid-position-at-import-rule": null
+    }
+}

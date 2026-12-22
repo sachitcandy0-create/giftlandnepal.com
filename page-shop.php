@@ -1,0 +1,12 @@
+<?php
+/**
+ * Template Name: Shop Page
+ *
+ * @package giftland-thm
+ */
+
+get_header();
+
+get_template_part( 'template-parts/section/shop' );
+
+get_footer();

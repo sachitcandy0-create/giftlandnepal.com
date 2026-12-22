@@ -1,0 +1,17 @@
+{
+    "extends": [
+        "plugin:@wordpress/eslint-plugin/recommended"
+    ],
+    "env": {
+        "browser": true,
+        "es6": true
+    },
+    "globals": {
+        "bootstrap": "readonly",
+        "giftland_vars": "readonly"
+    },
+    "ignorePatterns": [
+        "assets/js/bootstrap.bundle.min.js",
+        "node_modules/**"
+    ]
+}
