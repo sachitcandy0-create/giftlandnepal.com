@@ -498,20 +498,20 @@ $total_count   = $shop_query->have_posts() ? (int) $shop_query->found_posts : 0;
               <div class="col">
                 <div class="product-card product-card-linkable">
                   <div class="product-thumb">
+                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" width="600" height="600" loading="lazy">
+                  </div>
+                  <div class="product-actions-bar">
                     <?php if ( $badge ) : ?>
                       <div class="product-badge-group">
                         <span class="product-badge product-badge-sale"><?php echo esc_html( $badge ); ?></span>
                       </div>
                     <?php endif; ?>
-                    <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" width="600" height="600" loading="lazy">
-                    <div class="product-actions-bar">
-                      <button class="product-action-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-stock="<?php echo esc_attr( $stock ); ?>" data-id="<?php echo esc_attr( $pid ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $price ); ?>" data-old-price="<?php echo esc_attr( $old_price ); ?>" data-img="<?php echo esc_url( $thumb_url ); ?>" data-url="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( $cat_name ); ?>" title="Quick View" aria-label="<?php echo esc_attr( 'Quick view ' . get_the_title() ); ?>">
-                        <i class="bi bi-eye" aria-hidden="true"></i>
-                      </button>
-                      <button class="product-action-btn btn-add-to-wishlist" data-stock="<?php echo esc_attr( $stock ); ?>" data-id="<?php echo esc_attr( $pid ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $price ); ?>" data-img="<?php echo esc_url( $thumb_url ); ?>" data-url="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( $cat_name ); ?>" title="Add to Wishlist" aria-label="<?php echo esc_attr( 'Add ' . get_the_title() . ' to wishlist' ); ?>">
-                        <i class="bi bi-heart" aria-hidden="true"></i>
-                      </button>
-                    </div>
+                    <button class="product-action-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-stock="<?php echo esc_attr( $stock ); ?>" data-id="<?php echo esc_attr( $pid ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $price ); ?>" data-old-price="<?php echo esc_attr( $old_price ); ?>" data-img="<?php echo esc_url( $thumb_url ); ?>" data-url="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( $cat_name ); ?>" title="Quick View" aria-label="<?php echo esc_attr( 'Quick view ' . get_the_title() ); ?>">
+                      <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                    <button class="product-action-btn btn-add-to-wishlist" data-stock="<?php echo esc_attr( $stock ); ?>" data-id="<?php echo esc_attr( $pid ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $price ); ?>" data-img="<?php echo esc_url( $thumb_url ); ?>" data-url="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( $cat_name ); ?>" title="Add to Wishlist" aria-label="<?php echo esc_attr( 'Add ' . get_the_title() . ' to wishlist' ); ?>">
+                      <i class="bi bi-heart" aria-hidden="true"></i>
+                    </button>
                   </div>
                   <div class="product-content">
                     <span class="product-cat"><?php echo esc_html( $cat_name ); ?></span>

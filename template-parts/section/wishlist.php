@@ -142,20 +142,20 @@ if ( ! defined( 'ABSPATH' ) ) {
             <div class="col" data-suggest-cat="<?php echo esc_attr( strtolower( $s_cat ) ); ?>">
               <div class="product-card h-100">
                 <div class="product-thumb">
+                  <img src="<?php echo esc_url( $s_thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" width="600" height="600" loading="lazy" decoding="async">
+                </div>
+                <div class="product-actions-bar">
                   <?php if ( $s_badge ) : ?>
                     <div class="product-badge-group">
                       <span class="product-badge product-badge-sale"><?php echo esc_html( $s_badge ); ?></span>
                     </div>
                   <?php endif; ?>
-                  <img src="<?php echo esc_url( $s_thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" width="600" height="600" loading="lazy" decoding="async">
-                  <div class="product-actions-bar">
-                    <button class="product-action-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-stock="<?php echo esc_attr( $s_stock ); ?>" data-id="<?php echo esc_attr( $s_id ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $s_price ); ?>" data-old-price="<?php echo esc_attr( $s_old_price ); ?>" data-img="<?php echo esc_url( $s_thumb_url ); ?>" data-cat="<?php echo esc_attr( $s_cat ); ?>" data-url="<?php echo esc_url( get_permalink() ); ?>" title="Quick View" aria-label="<?php echo esc_attr( sprintf( __( 'Quick view %s', 'giftland-thm' ), get_the_title() ) ); ?>">
-                      <i class="bi bi-eye" aria-hidden="true"></i>
-                    </button>
-                    <button class="product-action-btn btn-add-to-wishlist" data-stock="<?php echo esc_attr( $s_stock ); ?>" data-id="<?php echo esc_attr( $s_id ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $s_price ); ?>" data-img="<?php echo esc_url( $s_thumb_url ); ?>" data-url="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( $s_cat ); ?>" title="Add to Wishlist" aria-label="<?php echo esc_attr( sprintf( __( 'Add %s to wishlist', 'giftland-thm' ), get_the_title() ) ); ?>">
-                      <i class="bi bi-heart" aria-hidden="true"></i>
-                    </button>
-                  </div>
+                  <button class="product-action-btn" data-bs-toggle="modal" data-bs-target="#quickViewModal" data-stock="<?php echo esc_attr( $s_stock ); ?>" data-id="<?php echo esc_attr( $s_id ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $s_price ); ?>" data-old-price="<?php echo esc_attr( $s_old_price ); ?>" data-img="<?php echo esc_url( $s_thumb_url ); ?>" data-cat="<?php echo esc_attr( $s_cat ); ?>" data-url="<?php echo esc_url( get_permalink() ); ?>" title="Quick View" aria-label="<?php echo esc_attr( sprintf( __( 'Quick view %s', 'giftland-thm' ), get_the_title() ) ); ?>">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
+                  <button class="product-action-btn btn-add-to-wishlist" data-stock="<?php echo esc_attr( $s_stock ); ?>" data-id="<?php echo esc_attr( $s_id ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-price="<?php echo esc_attr( $s_price ); ?>" data-img="<?php echo esc_url( $s_thumb_url ); ?>" data-url="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( $s_cat ); ?>" title="Add to Wishlist" aria-label="<?php echo esc_attr( sprintf( __( 'Add %s to wishlist', 'giftland-thm' ), get_the_title() ) ); ?>">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
                 </div>
                 <div class="product-content">
                   <span class="product-cat"><?php echo esc_html( $s_cat ); ?></span>

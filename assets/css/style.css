@@ -1247,8 +1247,7 @@ img.custom-logo {
   outline-offset: 2px;
 }
 
-.product-card-linkable .product-actions-bar,
-.product-card-linkable .product-badge-group {
+.product-card-linkable .product-actions-bar {
   pointer-events: none;
 }
 
@@ -1262,31 +1261,25 @@ img.custom-logo {
 }
 
 .product-thumb {
-  position: relative;
-  background-color: var(--gl-surface);
   height: 250px;
-  overflow: hidden;
+  padding: clamp(0.65rem, 2vw, 1.125rem);
+  background: var(--gl-surface);
 }
 
 .product-thumb img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.product-card:hover .product-thumb img {
-  transform: scale(1.06);
+  object-fit: contain;
+  object-position: center;
 }
 
 .product-badge-group {
-  position: absolute;
-  top: 12px;
-  left: 12px;
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  z-index: 2;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
 }
 
 .product-badge {
@@ -1313,28 +1306,20 @@ img.custom-logo {
 }
 
 .product-actions-bar {
-  position: absolute;
-  bottom: 12px;
-  left: 0;
-  right: 0;
+  position: relative;
+  z-index: 2;
   display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: var(--gl-transition);
-  z-index: 3;
-}
-
-.product-card:hover .product-actions-bar,
-.product-card:focus-within .product-actions-bar {
-  opacity: 1;
-  transform: translateY(0);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem 0;
 }
 
 .product-action-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border-radius: 50%;
   background: var(--gl-white);
   color: var(--gl-slate);
@@ -2272,21 +2257,6 @@ img.custom-logo {
    ========================================================================== */
 
 /* 1. Touch & Tablet Devices (< 992px) */
-@media (hover: none), (max-width: 991.98px) {
-  /* Keep product action buttons (Quick View, Wishlist) accessible without hover */
-  .product-actions-bar {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-    bottom: 8px !important;
-  }
-  
-  .product-action-btn {
-    width: 36px;
-    height: 36px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-}
-
 @media (max-width: 991.98px) {
   /* Navbar & Mobile Navigation */
   .navbar-gl {
@@ -2493,9 +2463,8 @@ img.custom-logo {
   }
 
   /* Product Card Grid */
-  .product-thumb img {
+  .product-thumb {
     height: 200px;
-    object-fit: cover;
   }
 
   .product-content {
@@ -2666,19 +2635,8 @@ img.custom-logo {
     height: 100%;
   }
 
-  .row-cols-2 .product-thumb,
-  .row-cols-sm-2 .product-thumb,
   .product-thumb {
-    height: 165px !important;
-    min-height: 165px;
-  }
-
-  .row-cols-2 .product-thumb img,
-  .row-cols-sm-2 .product-thumb img,
-  .product-thumb img {
-    width: 100%;
-    height: 100% !important;
-    object-fit: cover;
+    height: 165px;
   }
 
   .product-content {
@@ -2729,31 +2687,12 @@ img.custom-logo {
     white-space: nowrap;
   }
 
-  .product-badge-group {
-    top: 8px !important;
-    left: 8px !important;
-    gap: 0.2rem !important;
-  }
-
   .product-badge {
-    font-size: 0.7rem !important;
-    padding: 0.22rem 0.5rem !important;
+    padding: 0.22rem 0.5rem;
   }
 
   .product-actions-bar {
-    gap: 0.35rem;
-    bottom: 8px !important;
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-  }
-
-  .product-action-btn {
-    width: 44px !important;
-    height: 44px !important;
-    font-size: 1rem !important;
-    background: rgba(255, 255, 255, 0.92) !important;
-    backdrop-filter: blur(4px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    padding-inline: 0.5rem;
   }
 
   /* Wishlist Toolbar */
