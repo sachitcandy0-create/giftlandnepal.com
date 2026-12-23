@@ -119,14 +119,19 @@ $savings   = $num_old > $num_price ? ( $num_old - $num_price ) : 0;
 
   <!-- Breadcrumb -->
   <div class="container pt-4">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb breadcrumb-gl mb-4">
-        <li class="breadcrumb-item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
-        <li class="breadcrumb-item"><a href="<?php echo esc_url( home_url( '/shop' ) ); ?>">Shop</a></li>
-        <li class="breadcrumb-item"><a href="<?php echo esc_url( add_query_arg( 'category', $cat_slug, home_url( '/shop' ) ) ); ?>"><?php echo esc_html( $cat_name ); ?></a></li>
-        <li class="breadcrumb-item active" aria-current="page"><?php echo esc_html( $title ); ?></li>
-      </ol>
-    </nav>
+    <div class="product-detail-nav d-flex align-items-start justify-content-between gap-3 mb-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-gl mb-0">
+          <li class="breadcrumb-item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
+          <li class="breadcrumb-item"><a href="<?php echo esc_url( home_url( '/shop' ) ); ?>">Shop</a></li>
+          <li class="breadcrumb-item"><a href="<?php echo esc_url( add_query_arg( 'category', $cat_slug, home_url( '/shop' ) ) ); ?>"><?php echo esc_html( $cat_name ); ?></a></li>
+          <li class="breadcrumb-item active" aria-current="page"><?php echo esc_html( $title ); ?></li>
+        </ol>
+      </nav>
+      <a class="product-close" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>" aria-label="<?php esc_attr_e( 'Close product details and return to shop', 'giftland-thm' ); ?>" title="<?php esc_attr_e( 'Return to shop', 'giftland-thm' ); ?>">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </a>
+    </div>
   </div>
 
   <!-- Product Showcase -->

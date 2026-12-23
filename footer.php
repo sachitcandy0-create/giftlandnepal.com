@@ -100,16 +100,22 @@
 
   <!-- Quick View Modal -->
   <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
       <div class="modal-content border-0 shadow-lg rounded-gl-lg overflow-hidden">
-        <div class="modal-header border-0 pb-0">
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-header border-0 pb-0 justify-content-end">
+          <button type="button" class="product-close" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Close quick view', 'giftland-thm' ); ?>">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
         </div>
         <div class="modal-body p-4 pt-0">
           <div class="row g-4 align-items-center">
             <div class="col-md-6">
-              <div class="qv-media rounded-gl-md overflow-hidden bg-light">
+              <div class="qv-media">
                 <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Product Preview" class="qv-img" loading="lazy">
+                <div class="gallery-placeholder" hidden>
+                  <i class="bi bi-image" aria-hidden="true"></i>
+                  <span><?php esc_html_e( 'Product photo unavailable', 'giftland-thm' ); ?></span>
+                </div>
               </div>
             </div>
             <div class="col-md-6">

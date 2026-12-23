@@ -483,6 +483,15 @@ function initQuickViewModal() {
   const modalEl = document.getElementById('quickViewModal');
   if (!modalEl) return;
 
+  const modalImg = modalEl.querySelector('.qv-img');
+  const photoPlaceholder = modalEl.querySelector('.gallery-placeholder');
+  const showPhotoPlaceholder = (show) => {
+    modalImg.hidden = show;
+    photoPlaceholder.hidden = !show;
+  };
+
+  modalImg.addEventListener('error', () => showPhotoPlaceholder(true));
+
   modalEl.addEventListener('show.bs.modal', (event) => {
     const triggerBtn = event.relatedTarget;
     if (!triggerBtn) return;
@@ -499,7 +508,6 @@ function initQuickViewModal() {
     const modalTitle = modalEl.querySelector('.qv-title');
     const modalPrice = modalEl.querySelector('.qv-price');
     const modalOldPrice = modalEl.querySelector('.qv-old-price');
-    const modalImg = modalEl.querySelector('.qv-img');
     const modalCat = modalEl.querySelector('.qv-cat');
     const modalQtyInput = modalEl.querySelector('.quantity-stepper input');
     const modalAddBtn = modalEl.querySelector('.qv-add-btn');
@@ -510,10 +518,10 @@ function initQuickViewModal() {
       modalOldPrice.textContent = oldPrice;
       modalOldPrice.classList.toggle('d-none', !oldPrice);
     }
-    if (modalImg) {
-      modalImg.src = giftlandProductImageUrl(img);
-      modalImg.alt = title;
-    }
+    const imageUrl = giftlandProductImageUrl(img);
+    modalImg.alt = title;
+    modalImg.src = imageUrl;
+    showPhotoPlaceholder(imageUrl === giftlandImagePlaceholder());
     const detailsLink = modalEl.querySelector('.qv-details-link');
     if (detailsLink) detailsLink.href = safeGiftlandUrl(url);
     const stockLabel = modalEl.querySelector('.qv-stock');

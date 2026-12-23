@@ -496,7 +496,7 @@ $total_count   = $shop_query->have_posts() ? (int) $shop_query->found_posts : 0;
               $cat_name = ( ! empty( $terms ) && ! is_wp_error( $terms ) ) ? $terms[0]->name : 'Gift';
               ?>
               <div class="col">
-                <div class="product-card">
+                <div class="product-card product-card-linkable">
                   <div class="product-thumb">
                     <?php if ( $badge ) : ?>
                       <div class="product-badge-group">
@@ -516,7 +516,7 @@ $total_count   = $shop_query->have_posts() ? (int) $shop_query->found_posts : 0;
                   <div class="product-content">
                     <span class="product-cat"><?php echo esc_html( $cat_name ); ?></span>
                     <h3 class="product-title">
-                      <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                      <a class="product-card-link" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
                     </h3>
                     <div class="product-footer">
                       <div class="product-price">
